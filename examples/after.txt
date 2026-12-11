@@ -1,0 +1,13 @@
+warming up the GPU...
+running fpsprobe 2560x1080 for 500 frames (a small window will appear)...
+
+PROBE w=2560 h=1080 fullscreen=0 target=500
+client_fill mean=0.831 ms
+presented=500 discarded=0 committed=500
+refresh_reported=74.991 Hz (13334933.00 ns)
+duration=6.654 s  effective_fps=74.99
+interval mean=13.335 ms  median=13.337 ms  sd=0.124 ms  p95=13.517  p99=13.618  max=14.012
+late>1.5x=0 (0.00%)  late>2.5x=0 (0.00%)  early<0.5x=0
+commit->photon mean=21.648 ms  sd=0.548 ms  p95=22.344 ms  p99=22.780 ms  max=23.298 ms
+
+PASS: 74.99 fps of 74.99 Hz, 0.00% late frames at 2560x1080.

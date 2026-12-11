@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: KWin / Plasma upstream bug tracker
+    url: https://bugs.kde.org/
+    about: For compositor crashes, driver bugs, or Plasma behavior unrelated to GPU routing.
+  - name: KDE Community forum
+    url: https://discuss.kde.org/
+    about: For general KDE Wayland setup questions.

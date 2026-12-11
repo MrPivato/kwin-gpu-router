@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Before and after GPU routing</title>
+  <desc id="desc">Before, KWin renders on Intel and copies every frame to NVIDIA for HDMI scanout. After, KWin renders and scans out on NVIDIA.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1f"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff6b6b"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5ee39a"/>
+    </marker>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6f7c99"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="560" rx="22" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="558" rx="21" fill="none" stroke="#26365e" stroke-width="2"/>
+
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <!-- BEFORE -->
+    <text x="56" y="58" fill="#ff9a9a" font-size="14" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" letter-spacing="2">BEFORE · iGPU RENDER</text>
+    <text x="56" y="88" fill="#f3f7ff" font-size="24" font-weight="600">Every frame is copied to the dGPU for scanout</text>
+    <rect x="1002" y="42" width="146" height="40" rx="20" fill="#2a1420" stroke="#6b2536"/>
+    <text x="1075" y="68" fill="#ff9a9a" font-size="15" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">37.5 fps</text>
+
+    <g>
+      <rect x="56" y="120" width="236" height="92" rx="12" fill="#151a2c" stroke="#2a3556" stroke-width="2"/>
+      <text x="174" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">Intel Iris Xe</text>
+      <text x="174" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">iGPU · renders the scene</text>
+      <text x="174" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">internal eDP also lives here</text>
+
+      <rect x="432" y="120" width="236" height="92" rx="12" fill="#101b33" stroke="#33426a" stroke-width="2"/>
+      <text x="550" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">NVIDIA RTX 3050</text>
+      <text x="550" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">dGPU · owns the HDMI port</text>
+      <text x="550" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">receives the composed frame</text>
+
+      <rect x="808" y="120" width="336" height="92" rx="12" fill="#101b33" stroke="#33426a" stroke-width="2"/>
+      <text x="976" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">HDMI · 2560×1080</text>
+      <text x="976" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">74.99 Hz panel</text>
+      <text x="976" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">scanout from dGPU memory</text>
+
+      <path d="M292 166h132" stroke="#ff6b6b" stroke-width="3" marker-end="url(#a-red)"/>
+      <text x="358" y="148" fill="#ff9a9a" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">PCIe copy</text>
+      <text x="358" y="216" fill="#ff9a9a" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">~11 MB per frame</text>
+
+      <path d="M668 166h132" stroke="#6f7c99" stroke-width="3" marker-end="url(#a-gray)"/>
+      <text x="734" y="148" fill="#8f9db9" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">scanout</text>
+    </g>
+
+    <!-- AFTER -->
+    <text x="56" y="292" fill="#7ef0b3" font-size="14" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" letter-spacing="2">AFTER · dGPU RENDER</text>
+    <text x="56" y="322" fill="#f3f7ff" font-size="24" font-weight="600">One GPU renders and scans out — no copy</text>
+    <rect x="1002" y="276" width="146" height="40" rx="20" fill="#0f2c22" stroke="#2d6b4f"/>
+    <text x="1075" y="302" fill="#7ef0b3" font-size="15" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">74.99 fps</text>
+
+    <g>
+      <rect x="56" y="354" width="236" height="92" rx="12" fill="#0f2c22" stroke="#2d6b4f" stroke-width="2"/>
+      <text x="174" y="387" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">NVIDIA RTX 3050</text>
+      <text x="174" y="410" fill="#8f9db9" font-size="12" text-anchor="middle">dGPU · renders the scene</text>
+      <text x="174" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">owns HDMI</text>
+
+      <rect x="432" y="354" width="340" height="92" rx="12" fill="#0f2c22" stroke="#2d6b4f" stroke-width="2"/>
+      <text x="602" y="387" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">HDMI · 2560×1080</text>
+      <text x="602" y="410" fill="#8f9db9" font-size="12" text-anchor="middle">74.99 Hz · 0 late frames</text>
+      <text x="602" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">13.33 ms per frame</text>
+
+      <path d="M292 400h132" stroke="#5ee39a" stroke-width="3" marker-end="url(#a-green)"/>
+      <text x="358" y="382" fill="#7ef0b3" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">same GPU</text>
+      <text x="358" y="450" fill="#7ef0b3" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">direct scanout</text>
+
+      <rect x="808" y="354" width="336" height="92" rx="12" fill="#111a2c" stroke="#2a3556" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="976" y="387" fill="#8f9db9" font-size="17" text-anchor="middle" font-weight="600">Intel Iris Xe</text>
+      <text x="976" y="410" fill="#6f7c99" font-size="12" text-anchor="middle">internal eDP only</text>
+      <text x="976" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">idle when undocked / eDP off</text>
+    </g>
+
+    <text x="56" y="516" fill="#5d6a86" font-size="12" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">measured with wp_presentation · 500 frames · KWin 6.6 · 2560×1080 @ 75 Hz</text>
+  </g>
+</svg>

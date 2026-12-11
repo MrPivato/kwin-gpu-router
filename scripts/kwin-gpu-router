@@ -1,0 +1,132 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+#
+# kwin-gpu-router — make KWin render on the GPU that owns the active output.
+#
+# On many hybrid laptops the HDMI/DP port is wired to the discrete GPU while
+# KWin defaults to the boot/integrated GPU. Every composited frame is then
+# copied across PCIe for scanout, which can cap the compositor at half of the
+# panel refresh rate.
+#
+# KWIN_DRM_DEVICES is a colon-separated list of DRM card paths. KWin uses the
+# first entry as its primary render device (see docs/architecture.md). This
+# wrapper orders the list by what is physically connected:
+#
+#   1. a GPU with a connected external output
+#   2. otherwise a GPU with a connected internal panel
+#   3. otherwise the boot VGA device (or the first card)
+#
+# All remaining cards are appended so hot-plugging keeps working.
+#
+# `KWIN_DRM_SYSFS` can point at a fake sysfs tree for tests.
+# `--print-selection` prints the decision without starting a compositor.
+
+set -eu
+
+sysfs=${KWIN_DRM_SYSFS:-/sys/class/drm}
+
+is_internal_connector() {
+    case "$1" in
+        *-eDP-*|*-eDP|*-LVDS-*|*-DSI-*|*-DPI-*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+cards=""
+preferred=""
+best_ext_count=0
+best_ext_card=""
+best_internal_card=""
+boot_card=""
+first_card=""
+
+for d in "$sysfs"/card[0-9]; do
+    [ -e "$d/device/vendor" ] || continue
+
+    driver=""
+    if [ -e "$d/device/driver" ]; then
+        resolved=$(readlink -f "$d/device/driver" 2>/dev/null || true)
+        [ -n "$resolved" ] && driver=$(basename "$resolved")
+    fi
+    case "$driver" in
+        simple-framebuffer|simpledrm) continue ;;
+    esac
+
+    name=$(basename "$d")
+    card="/dev/dri/$name"
+    cards="${cards:+$cards }$card"
+    [ -n "$first_card" ] || first_card=$card
+
+    if [ -r "$d/device/boot_vga" ] && [ "$(cat "$d/device/boot_vga" 2>/dev/null || echo 0)" = "1" ]; then
+        boot_card=$card
+    fi
+
+    ext_count=0
+    has_internal=0
+    for status_file in "$sysfs"/"$name"-*/status; do
+        [ -e "$status_file" ] || continue
+        [ "$(cat "$status_file" 2>/dev/null || true)" = "connected" ] || continue
+        connector=$(basename "$(dirname "$status_file")")
+        case "$connector" in
+            *-Unknown-*|*-unknown-*) continue ;;
+        esac
+        if is_internal_connector "$connector"; then
+            has_internal=1
+        else
+            ext_count=$((ext_count + 1))
+        fi
+    done
+
+    if [ "$ext_count" -gt "$best_ext_count" ]; then
+        best_ext_count=$ext_count
+        best_ext_card=$card
+    fi
+    if [ "$has_internal" = 1 ] && [ -z "$best_internal_card" ]; then
+        best_internal_card=$card
+    fi
+done
+
+if [ -z "$cards" ]; then
+    list=""
+elif [ "$best_ext_count" -gt 0 ]; then
+    preferred=$best_ext_card
+elif [ -n "$best_internal_card" ]; then
+    preferred=$best_internal_card
+elif [ -n "$boot_card" ]; then
+    preferred=$boot_card
+else
+    preferred=$first_card
+fi
+
+if [ -n "$cards" ]; then
+    list=$preferred
+    for card in $cards; do
+        [ "$card" = "$preferred" ] && continue
+        list="$list:$card"
+    done
+fi
+
+if [ "${1:-}" = "--print-selection" ]; then
+    echo "preferred=${preferred:-none}"
+    echo "KWIN_DRM_DEVICES=${list:-}"
+    exit 0
+fi
+
+if [ -n "$list" ]; then
+    KWIN_DRM_DEVICES=$list
+    export KWIN_DRM_DEVICES
+fi
+# KWin 6.6+ can select render nodes directly. Let it map the first DRM device
+# above to a compatible render device instead of letting a stale env override it.
+unset KWIN_RENDER_NODES
+echo "kwin-gpu-router: KWIN_DRM_DEVICES=${KWIN_DRM_DEVICES:-<auto>}" >&2
+
+wrapper=${KWIN_WAYLAND_WRAPPER:-}
+if [ -z "$wrapper" ]; then
+    wrapper=$(command -v kwin_wayland_wrapper 2>/dev/null || true)
+fi
+if [ -z "$wrapper" ]; then
+    echo "kwin-gpu-router: kwin_wayland_wrapper not found" >&2
+    exit 1
+fi
+exec "$wrapper" "$@"

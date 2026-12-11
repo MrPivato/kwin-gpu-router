@@ -1,0 +1,10 @@
+config:
+  MD013: false   # README tables and badges are wider than 80 columns
+  MD033: false   # centered HTML hero and badges
+  MD034: false   # bare URLs in examples are intentional
+  MD041: false   # README starts with a centered HTML banner
+  MD024: false   # repeated section names in docs are fine
+globs:
+  - "**/*.md"
+ignores:
+  - "CODE_OF_CONDUCT.md" # upstream text, kept verbatim

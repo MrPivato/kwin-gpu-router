@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">kwin-gpu-router</title>
+  <desc id="desc">Render KWin on the GPU that owns the display. Before 37.5 fps, after 75 fps.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1f"/>
+      <stop offset="0.55" stop-color="#111a33"/>
+      <stop offset="1" stop-color="#0d1427"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ee39a"/>
+      <stop offset="1" stop-color="#6cc6ff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1b2747" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5ee39a"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff6b6b"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="340" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="26" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="25" fill="none" stroke="#26365e" stroke-width="2"/>
+
+  <!-- left: identity -->
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="64" y="82" fill="#7f8dad" font-size="16" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" letter-spacing="3">KDE WAYLAND · HYBRID GPU</text>
+    <text x="62" y="150" fill="#f3f7ff" font-size="58" font-weight="700" letter-spacing="-1.5">kwin-gpu-router</text>
+    <text x="64" y="192" fill="#aebbd6" font-size="21">Render on the GPU that owns the display.</text>
+    <text x="64" y="220" fill="#7f8dad" font-size="18">No more full-frame copies across PCIe.</text>
+
+    <g transform="translate(64 250)">
+      <rect width="150" height="44" rx="22" fill="#2a1420" stroke="#6b2536"/>
+      <text x="75" y="28" fill="#ff9a9a" font-size="16" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">37.5 fps</text>
+      <text x="172" y="28" fill="#6f7c99" font-size="15">before</text>
+      <path d="M232 22h30" stroke="#4a5677" stroke-width="2"/>
+      <path d="M258 16l8 6l-8 6" fill="none" stroke="#4a5677" stroke-width="2"/>
+      <rect x="280" y="0" width="166" height="44" rx="22" fill="#0f2c22" stroke="#2d6b4f"/>
+      <text x="363" y="28" fill="#7ef0b3" font-size="16" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">75.0 fps</text>
+      <text x="460" y="28" fill="#6f7c99" font-size="15">after</text>
+    </g>
+  </g>
+
+  <!-- right: same-GPU diagram -->
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <!-- monitor -->
+    <rect x="930" y="58" width="210" height="138" rx="14" fill="#0f1730" stroke="#33426a" stroke-width="2"/>
+    <rect x="943" y="71" width="184" height="112" rx="8" fill="#0a1228" stroke="#223153"/>
+    <text x="1035" y="122" fill="#7ef0b3" font-size="34" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" filter="url(#glow)">75 Hz</text>
+    <text x="1035" y="146" fill="#8f9db9" font-size="13" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">0 late frames</text>
+    <text x="1035" y="180" fill="#5d6a86" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">2560×1080 · HDMI</text>
+    <path d="M1020 196v18h30v-18" fill="none" stroke="#33426a" stroke-width="5"/>
+
+    <!-- dGPU -->
+    <rect x="760" y="70" width="126" height="52" rx="10" fill="#0f2c22" stroke="#2d6b4f" stroke-width="2"/>
+    <text x="823" y="92" fill="#7ef0b3" font-size="13" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">dGPU</text>
+    <text x="823" y="110" fill="#6ea88a" font-size="11" text-anchor="middle">renders + scans out</text>
+    <path d="M886 96h34" stroke="#5ee39a" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+    <!-- iGPU -->
+    <rect x="760" y="188" width="126" height="52" rx="10" fill="#151a2c" stroke="#2a3556" stroke-width="2"/>
+    <text x="823" y="210" fill="#8f9db9" font-size="13" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">iGPU</text>
+    <text x="823" y="228" fill="#5d6a86" font-size="11" text-anchor="middle">internal eDP only</text>
+    <path d="M886 214h34" stroke="#ff6b6b" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+    <g transform="translate(936 204)">
+      <circle cx="10" cy="10" r="8" fill="#2a1420" stroke="#ff6b6b" stroke-width="2"/>
+      <path d="M5 5l10 10M15 5L5 15" stroke="#ff6b6b" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

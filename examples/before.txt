@@ -1,0 +1,12 @@
+# Captured on the affected state: KWin rendering on Intel while HDMI is owned
+# by NVIDIA. Same probe, same monitor, 2560x1080@75 Hz. The exact half-refresh
+# rate (26.67 ms = two 13.33 ms vblanks) is the signature of the cross-GPU copy.
+#
+PROBE w=2560 h=1080 fullscreen=0 target=500
+client_fill mean=1.747 ms
+presented=500 discarded=0 committed=500
+refresh_reported=74.991 Hz (13334933.00 ns)
+duration=13.308 s  effective_fps=37.50
+interval mean=26.670 ms  median=26.681 ms  sd=0.123 ms  p95=26.869  p99=26.925  max=27.029
+late>1.5x=0 (0.00%)  late>2.5x=0 (0.00%)  early<0.5x=0
+commit->photon mean=46.836 ms  sd=1.122 ms  p95=47.867 ms  p99=49.562 ms  max=49.745 ms

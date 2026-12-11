@@ -1,0 +1,90 @@
+name: Bug report
+description: Something is broken or the stutter did not improve
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please run `scripts/diagnose.sh --no-color`
+        and paste the complete output below. Remove anything personal first.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Installed with scripts/install.sh
+        2. Logged out and back in
+        3. Opened a maximized browser
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: scripts/diagnose.sh output
+      description: Run `./scripts/diagnose.sh --no-color` in the affected session.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Laptop model (optional) and GPU pair.
+      placeholder: "e.g. Intel Iris Xe + NVIDIA RTX 3050 Laptop"
+    validations:
+      required: true
+
+  - type: input
+    id: software
+    attributes:
+      label: Software
+      description: Distro, kernel, Plasma/KWin version, driver versions.
+      placeholder: "e.g. Ubuntu 26.04, kernel 7.0, Plasma 6.6.7, NVIDIA 595.112.07"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: External connection
+      options:
+        - HDMI
+        - DisplayPort
+        - USB-C / Thunderbolt
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: KWin journal, `nvidia-smi`, or any error messages.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: This is a KDE Plasma 6 Wayland session (not X11).
+          required: true
+        - label: I can test changes and recover via a TTY if needed.
+          required: false

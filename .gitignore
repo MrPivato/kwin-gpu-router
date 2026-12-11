@@ -1,0 +1,21 @@
+# Probe build artifacts
+/probe/fpsprobe
+/probe/last.csv
+/probe/xdg-shell-client-protocol.h
+/probe/xdg-shell-protocol.c
+/probe/presentation-time-client-protocol.h
+/probe/presentation-time-protocol.c
+
+# Editors and OS noise
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Probe CSV anywhere it was launched
+last.csv
+
+# Local logs and objects
+*.o
+*.log
