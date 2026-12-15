@@ -1,83 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">Before and after GPU routing</title>
-  <desc id="desc">Before, KWin renders on Intel and copies every frame to NVIDIA for HDMI scanout. After, KWin renders and scans out on NVIDIA.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0f1f"/>
-      <stop offset="1" stop-color="#111a33"/>
-    </linearGradient>
-    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#ff6b6b"/>
-    </marker>
-    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#5ee39a"/>
-    </marker>
-    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#6f7c99"/>
-    </marker>
-  </defs>
-
-  <rect width="1200" height="560" rx="22" fill="url(#bg)"/>
-  <rect x="1" y="1" width="1198" height="558" rx="21" fill="none" stroke="#26365e" stroke-width="2"/>
-
-  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
-    <!-- BEFORE -->
-    <text x="56" y="58" fill="#ff9a9a" font-size="14" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" letter-spacing="2">BEFORE · iGPU RENDER</text>
-    <text x="56" y="88" fill="#f3f7ff" font-size="24" font-weight="600">Every frame is copied to the dGPU for scanout</text>
-    <rect x="1002" y="42" width="146" height="40" rx="20" fill="#2a1420" stroke="#6b2536"/>
-    <text x="1075" y="68" fill="#ff9a9a" font-size="15" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">37.5 fps</text>
-
-    <g>
-      <rect x="56" y="120" width="236" height="92" rx="12" fill="#151a2c" stroke="#2a3556" stroke-width="2"/>
-      <text x="174" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">Intel Iris Xe</text>
-      <text x="174" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">iGPU · renders the scene</text>
-      <text x="174" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">internal eDP also lives here</text>
-
-      <rect x="432" y="120" width="236" height="92" rx="12" fill="#101b33" stroke="#33426a" stroke-width="2"/>
-      <text x="550" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">NVIDIA RTX 3050</text>
-      <text x="550" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">dGPU · owns the HDMI port</text>
-      <text x="550" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">receives the composed frame</text>
-
-      <rect x="808" y="120" width="336" height="92" rx="12" fill="#101b33" stroke="#33426a" stroke-width="2"/>
-      <text x="976" y="153" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">HDMI · 2560×1080</text>
-      <text x="976" y="176" fill="#8f9db9" font-size="12" text-anchor="middle">74.99 Hz panel</text>
-      <text x="976" y="196" fill="#5d6a86" font-size="11" text-anchor="middle">scanout from dGPU memory</text>
-
-      <path d="M292 166h132" stroke="#ff6b6b" stroke-width="3" marker-end="url(#a-red)"/>
-      <text x="358" y="148" fill="#ff9a9a" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">PCIe copy</text>
-      <text x="358" y="216" fill="#ff9a9a" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">~11 MB per frame</text>
-
-      <path d="M668 166h132" stroke="#6f7c99" stroke-width="3" marker-end="url(#a-gray)"/>
-      <text x="734" y="148" fill="#8f9db9" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">scanout</text>
-    </g>
-
-    <!-- AFTER -->
-    <text x="56" y="292" fill="#7ef0b3" font-size="14" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" letter-spacing="2">AFTER · dGPU RENDER</text>
-    <text x="56" y="322" fill="#f3f7ff" font-size="24" font-weight="600">One GPU renders and scans out — no copy</text>
-    <rect x="1002" y="276" width="146" height="40" rx="20" fill="#0f2c22" stroke="#2d6b4f"/>
-    <text x="1075" y="302" fill="#7ef0b3" font-size="15" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">74.99 fps</text>
-
-    <g>
-      <rect x="56" y="354" width="236" height="92" rx="12" fill="#0f2c22" stroke="#2d6b4f" stroke-width="2"/>
-      <text x="174" y="387" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">NVIDIA RTX 3050</text>
-      <text x="174" y="410" fill="#8f9db9" font-size="12" text-anchor="middle">dGPU · renders the scene</text>
-      <text x="174" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">owns HDMI</text>
-
-      <rect x="432" y="354" width="340" height="92" rx="12" fill="#0f2c22" stroke="#2d6b4f" stroke-width="2"/>
-      <text x="602" y="387" fill="#f3f7ff" font-size="17" text-anchor="middle" font-weight="600">HDMI · 2560×1080</text>
-      <text x="602" y="410" fill="#8f9db9" font-size="12" text-anchor="middle">74.99 Hz · 0 late frames</text>
-      <text x="602" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">13.33 ms per frame</text>
-
-      <path d="M292 400h132" stroke="#5ee39a" stroke-width="3" marker-end="url(#a-green)"/>
-      <text x="358" y="382" fill="#7ef0b3" font-size="12" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">same GPU</text>
-      <text x="358" y="450" fill="#7ef0b3" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">direct scanout</text>
-
-      <rect x="808" y="354" width="336" height="92" rx="12" fill="#111a2c" stroke="#2a3556" stroke-width="2" stroke-dasharray="5 5"/>
-      <text x="976" y="387" fill="#8f9db9" font-size="17" text-anchor="middle" font-weight="600">Intel Iris Xe</text>
-      <text x="976" y="410" fill="#6f7c99" font-size="12" text-anchor="middle">internal eDP only</text>
-      <text x="976" y="430" fill="#5d6a86" font-size="11" text-anchor="middle">idle when undocked / eDP off</text>
-    </g>
-
-    <text x="56" y="516" fill="#5d6a86" font-size="12" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">measured with wp_presentation · 500 frames · KWin 6.6 · 2560×1080 @ 75 Hz</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Before and after GPU routing</title>
+  <desc id="d">Hybrid laptop: the HDMI port is wired to the NVIDIA GPU, the internal panel to the Intel GPU. Before, KWin renders on Intel and copies every frame across PCIe to NVIDIA for HDMI scanout, giving 37.5 fps. After, KWin renders and scans out on NVIDIA, giving 74.99 fps.</desc>
+  <rect width="960" height="612" rx="18" fill="#1f262d"/>
+  <rect x=".5" y=".5" width="959" height="611" rx="17.5" fill="none" stroke="#36414b"/>
+  <g font-family="'Noto Sans','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a3d"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7885"/></marker></defs>
+<rect x="16" y="16" width="928" height="264" rx="14" fill="#272f37"/>
+<text x="40" y="52" font-size="19" font-weight="600" fill="#eef2f5">Before: KWin renders on the iGPU</text>
+<path d="M300 112H450" stroke="#6b7885" stroke-width="2"/>
+<path d="M300 228H450" stroke="#6b7885" stroke-width="2"/>
+<text x="375" y="218" font-size="13" fill="#a3afba" text-anchor="middle">scanout</text>
+<path d="M250 148V190" stroke="#ff8a3d" stroke-width="3" marker-end="url(#ao)"/>
+<text x="268" y="175" font-size="14" font-weight="600" fill="#ff8a3d">PCIe copy, about 11 MB per frame</text>
+<rect x="40" y="80" width="260" height="64" rx="10" fill="#3d2c22" stroke="#ff8a3d" stroke-width="2"/><text x="56" y="112" font-size="17" font-weight="600" fill="#eef2f5">Intel Iris Xe</text><text x="56" y="133" font-size="14" fill="#a3afba">iGPU, internal eDP panel</text>
+<rect x="40" y="196" width="260" height="64" rx="10" fill="#2f3841" stroke="#4a5866" stroke-width="1.5"/><text x="56" y="228" font-size="17" font-weight="600" fill="#eef2f5">NVIDIA RTX 3050</text><text x="56" y="249" font-size="14" fill="#a3afba">dGPU, owns the HDMI port</text>
+<rect x="450" y="80" width="230" height="64" rx="10" fill="#2f3841" stroke="#4a5866" stroke-width="1.5"/><text x="466" y="112" font-size="17" font-weight="600" fill="#eef2f5">Laptop panel</text><text x="466" y="133" font-size="14" fill="#a3afba">eDP, wired to the iGPU</text>
+<rect x="450" y="196" width="230" height="64" rx="10" fill="#2f3841" stroke="#4a5866" stroke-width="1.5"/><text x="466" y="228" font-size="17" font-weight="600" fill="#eef2f5">LG 2560×1080</text><text x="466" y="249" font-size="14" fill="#a3afba">HDMI, wired to the dGPU</text>
+<rect x="56" y="69" width="146" height="22" rx="11" fill="#ff8a3d"/><text x="129" y="85" font-size="13" font-weight="700" fill="#1a2027" text-anchor="middle">KWin renders here</text>
+<path d="M702 64V248" stroke="#36414b"/>
+<text x="724" y="150" font-size="36" font-weight="700" fill="#ff8a3d">37.5 fps</text>
+<text x="724" y="180" font-size="15" fill="#dbe3ea">26.67 ms per frame</text>
+<text x="724" y="202" font-size="15" fill="#a3afba">2 vblanks per frame</text>
+<rect x="16" y="296" width="928" height="264" rx="14" fill="#272f37"/>
+<text x="40" y="332" font-size="19" font-weight="600" fill="#eef2f5">After: KWin renders on the dGPU</text>
+<path d="M300 392H450" stroke="#6b7885" stroke-width="2"/>
+<path d="M300 508H450" stroke="#3daee9" stroke-width="3"/>
+<text x="375" y="498" font-size="13" font-weight="600" fill="#3daee9" text-anchor="middle">direct scanout</text>
+<path d="M250 472V430" stroke="#6b7885" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+<text x="268" y="455" font-size="14" fill="#a3afba">Internal panel, if kept on, takes the copy</text>
+<rect x="40" y="360" width="260" height="64" rx="10" fill="#2f3841" stroke="#4a5866" stroke-width="1.5"/><text x="56" y="392" font-size="17" font-weight="600" fill="#eef2f5">Intel Iris Xe</text><text x="56" y="413" font-size="14" fill="#a3afba">iGPU, internal eDP panel</text>
+<rect x="40" y="476" width="260" height="64" rx="10" fill="#1c3a4c" stroke="#3daee9" stroke-width="2"/><text x="56" y="508" font-size="17" font-weight="600" fill="#eef2f5">NVIDIA RTX 3050</text><text x="56" y="529" font-size="14" fill="#a3afba">dGPU, owns the HDMI port</text>
+<rect x="450" y="360" width="230" height="64" rx="10" fill="#2f3841" stroke="#4a5866" stroke-width="1.5"/><text x="466" y="392" font-size="17" font-weight="600" fill="#eef2f5">Laptop panel</text><text x="466" y="413" font-size="14" fill="#a3afba">eDP, wired to the iGPU</text>
+<rect x="450" y="476" width="230" height="64" rx="10" fill="#1c3a4c" stroke="#3daee9" stroke-width="2"/><text x="466" y="508" font-size="17" font-weight="600" fill="#eef2f5">LG 2560×1080</text><text x="466" y="529" font-size="14" fill="#a3afba">HDMI, wired to the dGPU</text>
+<rect x="56" y="465" width="146" height="22" rx="11" fill="#3daee9"/><text x="129" y="481" font-size="13" font-weight="700" fill="#1a2027" text-anchor="middle">KWin renders here</text>
+<path d="M702 344V528" stroke="#36414b"/>
+<text x="724" y="430" font-size="36" font-weight="700" fill="#3daee9">74.99 fps</text>
+<text x="724" y="460" font-size="15" fill="#dbe3ea">13.33 ms per frame</text>
+<text x="724" y="482" font-size="15" fill="#a3afba">1 vblank, 0 late frames</text>
+<text x="40" y="592" font-size="13" fill="#a3afba">Measured with wp_presentation: 500 frames, KWin 6.6.7, 2560×1080 at 74.99 Hz. The copy size assumes 4 bytes per pixel.</text>
   </g>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyOTUxNzlkOS0yMzRiLTQ5YWItYjA1ZC0zZjQyYzI3ODc5MjkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBAoPujs/iYm4sKBQLU37eoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOGFhMmYyMi04ZTdiLTQ4ZDEtYTJkYi1lMWU5NWM5NDA0N2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoln8gv53YeGJvTJ3SYBPwSwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZXKqRRnULFdRFULBakEtyIYYHbQNXVotdalLGB+A2HekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaABxRYqMN+0cMKA8YoltRbsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPfnt3lL51A8535YO4JOuDvfP+NbhzhdgVHqg0AaaUwHZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRYIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI5NTE3OWQ5LTIzNGItNDlhYi1iMDVkLTNmNDJjMjc4NzkyOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU1Y2M3MmM4LTAzYWUtNDVmOS1hNjY0LWZkNGJmN2ZmZGZiNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBlcqpFGdQsV1EVQsFqQS3IhhgdtA1dWi11qUsYH4DYd6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9VWSk3/8FAMFSfxvSQuwBUUQtBEAFInCeJigevooUW+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQtBevf2ucGNGa/RZoohMcEz0Aou92GB7y4IObZ2gARN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQM+0mw7/TJ+KXacE7Uq/E08MvkIqBLgrysvys5Y5OBr8g3oXBPL68erFObIPp4x9XHThOwfuHk4r2dzTJ5hZWQY=</c2pa:manifest></metadata></svg>

@@ -1,58 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
-  <title id="title">Effective FPS before and after</title>
-  <desc id="desc">2560x1080 at 75 Hz: 37.5 fps before, 74.99 fps after.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0f1f"/>
-      <stop offset="1" stop-color="#111a33"/>
-    </linearGradient>
-    <linearGradient id="bar-red" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff6b6b"/>
-      <stop offset="1" stop-color="#c33b52"/>
-    </linearGradient>
-    <linearGradient id="bar-green" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5ee39a"/>
-      <stop offset="1" stop-color="#2fa977"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="900" height="360" rx="20" fill="url(#bg)"/>
-  <rect x="1" y="1" width="898" height="358" rx="19" fill="none" stroke="#26365e" stroke-width="2"/>
-
-  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
-    <text x="48" y="54" fill="#f3f7ff" font-size="22" font-weight="600">Effective frame rate</text>
-    <text x="48" y="78" fill="#7f8dad" font-size="13" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">2560×1080 · 75 Hz panel · 500 frames · wp_presentation</text>
-
-    <!-- axis -->
-    <g stroke="#26365e" stroke-width="1">
-      <path d="M210 250h610"/>
-    </g>
-    <g fill="#5d6a86" font-size="11" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" text-anchor="middle">
-      <text x="210" y="270">0</text>
-      <text x="362" y="270">20</text>
-      <text x="515" y="270">40</text>
-      <text x="667" y="270">60</text>
-      <text x="820" y="270">80 fps</text>
-    </g>
-
-    <!-- before bar -->
-    <text x="48" y="126" fill="#aebbd6" font-size="14">Before</text>
-    <text x="48" y="144" fill="#5d6a86" font-size="11">iGPU render</text>
-    <rect x="210" y="108" width="286" height="40" rx="8" fill="url(#bar-red)"/>
-    <text x="506" y="133" fill="#ff9a9a" font-size="15" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">37.5 fps</text>
-    <text x="210" y="98" fill="#6f7c99" font-size="11" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">26.67 ms per frame · 2 vblanks</text>
-
-    <!-- after bar -->
-    <text x="48" y="202" fill="#aebbd6" font-size="14">After</text>
-    <text x="48" y="220" fill="#5d6a86" font-size="11">dGPU render</text>
-    <rect x="210" y="184" width="572" height="40" rx="8" fill="url(#bar-green)"/>
-    <text x="792" y="209" fill="#7ef0b3" font-size="15" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">74.99 fps</text>
-    <text x="210" y="174" fill="#6f7c99" font-size="11" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">13.33 ms per frame · 1 vblank · 0 late</text>
-
-    <!-- 75 Hz marker -->
-    <path d="M782 96v170" stroke="#6cc6ff" stroke-width="1.5" stroke-dasharray="5 5"/>
-    <text x="782" y="88" fill="#6cc6ff" font-size="11" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">75 Hz</text>
-
-    <text x="48" y="318" fill="#5d6a86" font-size="11" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace">previous run: 37.50 fps / 26.67 ms  ·  after: 74.99 fps / 13.33 ms / 0 late</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">Effective frame rate before and after</title>
+  <desc id="d">At 2560×1080 on a 75 Hz display, effective frame rate rises from 37.5 fps to 74.99 fps with 0 late frames. At 1600×900 it rises from 60–70 fps to 74.99 fps, and at 1280×720 from 73.6 fps to 74.99 fps.</desc>
+  <rect width="960" height="452" rx="16" fill="#1f262d"/>
+  <rect x=".5" y=".5" width="959" height="451" rx="15.5" fill="none" stroke="#36414b"/>
+  <g font-family="'Noto Sans','Segoe UI','Helvetica Neue',Arial,sans-serif">
+    <text x="48" y="48" font-size="22" font-weight="600" fill="#eef2f5">Effective frame rate by window size</text>
+    <text x="48" y="72" font-size="14" fill="#a3afba">LG 2560×1080 at 74.99 Hz over HDMI, 500 frames per size, measured with wp_presentation.</text>
+    <rect x="48" y="88" width="14" height="14" rx="3" fill="#ff8a3d"/><text x="70" y="100" font-size="14" fill="#dbe3ea">Before: KWin renders on the iGPU</text>
+    <rect x="330" y="88" width="14" height="14" rx="3" fill="#3daee9"/><text x="352" y="100" font-size="14" fill="#dbe3ea">After: KWin renders on the dGPU</text>
+    <path d="M150.0 140V384" stroke="#36414b"/>
+    <text x="150.0" y="404" font-size="13" fill="#a3afba" text-anchor="middle">0</text>
+    <path d="M334.0 140V384" stroke="#36414b"/>
+    <text x="334.0" y="404" font-size="13" fill="#a3afba" text-anchor="middle">20</text>
+    <path d="M518.0 140V384" stroke="#36414b"/>
+    <text x="518.0" y="404" font-size="13" fill="#a3afba" text-anchor="middle">40</text>
+    <path d="M702.0 140V384" stroke="#36414b"/>
+    <text x="702.0" y="404" font-size="13" fill="#a3afba" text-anchor="middle">60</text>
+    <path d="M886.0 140V384" stroke="#36414b"/>
+    <text x="886.0" y="404" font-size="13" fill="#a3afba" text-anchor="middle">80 fps</text>
+    <path d="M150 384H886.0" stroke="#6b7885"/>
+    <text x="48" y="184" font-size="16" font-weight="600" fill="#eef2f5">2560×1080</text>
+    <rect x="150" y="150" width="345.0" height="26" rx="6" fill="#ff8a3d"/>
+    <text x="162" y="168" font-size="14" font-weight="700" fill="#1a2027">37.50 fps</text>
+    <text x="483.0" y="168" font-size="13" fill="#1a2027" text-anchor="end">26.67 ms, 2 vblanks</text>
+    <rect x="150" y="182" width="689.9" height="26" rx="6" fill="#3daee9"/>
+    <text x="162" y="200" font-size="14" font-weight="700" fill="#1a2027">74.99 fps</text>
+    <text x="827.9" y="200" font-size="13" fill="#1a2027" text-anchor="end">13.33 ms, 0 late</text>
+    <text x="48" y="264" font-size="16" font-weight="600" fill="#eef2f5">1600×900</text>
+    <rect x="150" y="230" width="644.0" height="26" rx="6" fill="#ff8a3d" opacity=".38"/>
+    <rect x="150" y="230" width="552.0" height="26" rx="6" fill="#ff8a3d"/>
+    <rect x="690.0" y="230" width="12" height="26" fill="#ff8a3d"/>
+    <text x="162" y="248" font-size="14" font-weight="700" fill="#1a2027">60–70 fps</text>
+    <text x="690.0" y="248" font-size="13" fill="#1a2027" text-anchor="end">8–25% late</text>
+    <rect x="150" y="262" width="689.9" height="26" rx="6" fill="#3daee9"/>
+    <text x="162" y="280" font-size="14" font-weight="700" fill="#1a2027">74.99 fps</text>
+    <text x="827.9" y="280" font-size="13" fill="#1a2027" text-anchor="end">0 late</text>
+    <text x="48" y="344" font-size="16" font-weight="600" fill="#eef2f5">1280×720</text>
+    <rect x="150" y="310" width="677.1" height="26" rx="6" fill="#ff8a3d"/>
+    <text x="162" y="328" font-size="14" font-weight="700" fill="#1a2027">73.60 fps</text>
+    <text x="815.1" y="328" font-size="13" fill="#1a2027" text-anchor="end">1.8% late</text>
+    <rect x="150" y="342" width="689.9" height="26" rx="6" fill="#3daee9"/>
+    <text x="162" y="360" font-size="14" font-weight="700" fill="#1a2027">74.99 fps</text>
+    <text x="827.9" y="360" font-size="13" fill="#1a2027" text-anchor="end">0 late</text>
+    <path d="M839.9 138V384" stroke="#eef2f5" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="839.9" y="132" font-size="13" font-weight="600" fill="#eef2f5" text-anchor="middle">75 Hz refresh</text>
+    <text x="48" y="432" font-size="13" fill="#a3afba">The lighter bar segment is the observed range. Same monitor and session; only the render GPU changed.</text>
   </g>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNTcyODI1Mi1lZjIzLTRjMjUtYWNkMy1kYWM4ZmMyNWM5ZDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaI02OpFMWrl06z+1SEk0DikAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMzM3YWZjNS00MTkyLTQzZTAtOTIzYy1kOGE5MGYyMTE4NDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWC+/El0EoCKmlanwb1wHFgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggeQKwjfoxbmHQO5GgSo25YbQr24iipSjJmHnST1kgZbqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCZwQLBxNBlhNGCRfdabAqoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILM9zZbKmhlPLPZK32CaQgnZ8dUo12ClnsQNVL2W+BmoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GREcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE1NzI4MjUyLWVmMjMtNGMyNS1hY2QzLWRhYzhmYzI1YzlkNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA2NTg1NGI4LTFkMDgtNGQxMC05ZDYyLTNhOTRmZDk1ZjliNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB5ArCN+jFuYdA7kaBKjblhtCvbiKKlKMmYedJPWSBluqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgghGZZNyjfJmFMlPsORDR/NDbpDHNgyFzBQWzpX4l67CyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFLNeeAwYuEy8QsqNf7Xaja+6asNv4Bc5TK4lhAAfK6l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJ1p3cWVdge/e6Wdy6eMbg6d+0W/+Nu4okZ/W032GUl58R9Lyqd0SBA5QLwZ3IR0B5dAT/MpDbJhtps1l1yGm1E=</c2pa:manifest></metadata></svg>
